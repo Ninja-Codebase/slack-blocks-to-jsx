@@ -1,5 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { Message, type Block } from "slack-blocks-to-jsx";
+import {
+  LegacyAttachment,
+  Message,
+  type Block,
+  type LegacyAttachmentData,
+} from "slack-blocks-to-jsx";
 import { FIXTURES } from "./fixtures";
 
 // A 1x1 transparent pixel so <Message>'s required `logo` prop has something
@@ -17,17 +22,17 @@ const readStoredTheme = (): Theme => {
   return stored === "dark" ? "dark" : "light";
 };
 
-type ParseResult = { blocks: Block[]; error: null } | { blocks: null; error: string };
+type ParseResult = { items: unknown[]; error: null } | { items: null; error: string };
 
-const parseBlocks = (text: string): ParseResult => {
+const parseItems = (text: string): ParseResult => {
   try {
     const parsed = JSON.parse(text);
     if (!Array.isArray(parsed)) {
-      return { blocks: null, error: "Top-level JSON must be an array of blocks." };
+      return { items: null, error: "Top-level JSON must be an array." };
     }
-    return { blocks: parsed as Block[], error: null };
+    return { items: parsed, error: null };
   } catch (err) {
-    return { blocks: null, error: (err as Error).message };
+    return { items: null, error: (err as Error).message };
   }
 };
 
@@ -52,10 +57,12 @@ export const App = () => {
     const fx = FIXTURES.find((f) => f.id === id);
     if (!fx) return;
     setFixtureId(id);
-    setJsonText(JSON.stringify(fx.blocks, null, 2));
+    setJsonText(JSON.stringify(fx.attachments ?? fx.blocks, null, 2));
   };
 
-  const { blocks, error: parseError } = useMemo(() => parseBlocks(jsonText), [jsonText]);
+  const selectedFixture = FIXTURES.find((fixture) => fixture.id === fixtureId);
+  const rendersAttachments = selectedFixture?.attachments !== undefined;
+  const { items, error: parseError } = useMemo(() => parseItems(jsonText), [jsonText]);
 
   return (
     <div className="pg-shell">
@@ -125,14 +132,27 @@ export const App = () => {
 
           <section className="pg-preview">
             <div className="pg-preview-surface">
-              {blocks ? (
+              {items ? (
+                rendersAttachments ? (
+                  <div className="flex flex-col gap-4">
+                    {(items as LegacyAttachmentData[]).map((attachment, index) => (
+                      <LegacyAttachment
+                        key={index}
+                        attachment={attachment}
+                        theme={theme}
+                        data={{ users: [{ id: "U_ATTACHMENT_USER", name: "Nora Zhang" }] }}
+                      />
+                    ))}
+                  </div>
+                ) : (
                 <Message
-                  blocks={blocks}
+                  blocks={items as Block[]}
                   theme={theme}
                   logo={PLACEHOLDER_LOGO}
                   name="Playground"
                   showBlockKitDebug
                 />
+                )
               ) : (
                 <p style={{ margin: 0, opacity: 0.7, fontSize: 13 }}>
                   Fix the JSON on the left to see a preview.

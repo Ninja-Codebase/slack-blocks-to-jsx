@@ -7,6 +7,8 @@ export type Fixture = {
   id: string;
   label: string;
   blocks: unknown[];
+  /** Legacy attachment objects; when present, the playground renders these instead of `blocks`. */
+  attachments?: unknown[];
 };
 
 export const FIXTURES: Fixture[] = [
@@ -235,6 +237,48 @@ export const FIXTURES: Fixture[] = [
           "curl -s https://api.example.com/healthz | jq .status",
           "```",
         ].join("\n"),
+      },
+    ],
+  },
+  {
+    id: "legacy-attachment",
+    label: "Legacy attachment · Block Kit",
+    blocks: [],
+    attachments: [
+      {
+        fallback: "Nora Zhang shared a project update.",
+        color: "D0D0D0",
+        author_name: "Nora Zhang",
+        author_link: "https://example.com/team/nora-zhang",
+        author_icon:
+          "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=48&q=80",
+        footer: "Thread in Slack Conversation",
+        from_url: "https://example.com/slack/thread/123",
+        ts: "1776130488.715119",
+        blocks: [
+          {
+            type: "rich_text",
+            block_id: "attachment-update",
+            elements: [
+              {
+                type: "rich_text_section",
+                elements: [
+                  { type: "user", user_id: "U_ATTACHMENT_USER" },
+                  {
+                    type: "text",
+                    text: " shared a project update. The migration is on track, and the team is ready for the next review.",
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            type: "context",
+            elements: [
+              { type: "mrkdwn", text: "*Status:* On track · *Next review:* Friday" },
+            ],
+          },
+        ],
       },
     ],
   },

@@ -1,3 +1,4 @@
+export * from "./attachments";
 export * from "./elements";
 export * from "./layout";
 export * from "./objects";

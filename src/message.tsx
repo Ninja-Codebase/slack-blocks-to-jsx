@@ -32,6 +32,11 @@ type Props = {
    * If true, the header and the container which wraps the message will be removed and only the slack blocks will be returned.
    */
   withoutWrapper?: boolean;
+  /**
+   * The id used to scope the package stylesheet. Set to `false` only when the
+   * component is already inside another `#slack_blocks_to_jsx` container.
+   */
+  scopeId?: string | false;
 };
 
 export type MessageProps = Props;
@@ -50,6 +55,7 @@ export const Message = (props: Props) => {
     hooks,
     withoutWrapper = false,
     theme,
+    scopeId = "slack_blocks_to_jsx",
   } = props;
 
   const [systemPrefersDark, setSystemPrefersDark] = useState(false);
@@ -72,7 +78,7 @@ export const Message = (props: Props) => {
     return (
       <GlobalProvider data={data} hooks={hooks}>
         <div
-          id="slack_blocks_to_jsx"
+          id={scopeId || undefined}
           data-theme={activeTheme}
           className={merge_classes([
             "slack_blocks_to_jsx relative flex gap-2 w-full max-w-[600px]",
@@ -99,7 +105,7 @@ export const Message = (props: Props) => {
   return (
     <GlobalProvider data={data} hooks={hooks}>
       <div
-        id="slack_blocks_to_jsx"
+        id={scopeId || undefined}
         data-theme={activeTheme}
         className="dark:text-dark-text-primary dark:bg-dark-bg-primary"
       >

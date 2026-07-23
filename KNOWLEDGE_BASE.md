@@ -229,10 +229,13 @@ All classes are prefixed under `#slack_blocks_to_jsx` (see §9.1) so they do not
 
 ```ts
 export * from "./message"; // Message, MessageProps
+export * from "./attachment"; // LegacyAttachment, LegacyAttachmentProps
 export * from "./types"; // Block, Element, TextObject, etc.
 ```
 
-Nothing else is intentionally public.
+`LegacyAttachment` renders Slack's legacy attachment shell while delegating an attachment's nested
+`blocks` array to the standard Block Kit renderer. It preserves the attachment color bar, author,
+footer, and source link; its `LegacyAttachmentData` type lives in `src/types/attachments.ts`.
 
 ### 3.2 `Message` component props
 
@@ -250,6 +253,7 @@ type MessageProps = {
   showBlockKitDebug?: boolean; // shows a "Open in Block Kit Builder" link
   unstyled?: boolean; // default false; skip shipping classes
   withoutWrapper?: boolean; // skip the outer container + header
+  scopeId?: string | false; // default "slack_blocks_to_jsx"; false inherits a parent scope
   data?: {
     users?: { id: string; name: string }[];
     channels?: { id: string; name: string }[];
@@ -717,6 +721,7 @@ slack blocks to jsx library/
 ├── src/
 │   ├── index.ts                          # Public exports
 │   ├── message.tsx                       # <Message> (entry)
+│   ├── attachment.tsx                    # <LegacyAttachment> legacy attachment shell
 │   ├── header.tsx                        # App header subcomponent
 │   ├── block_wrapper.tsx                 # Per-block wrapper
 │   ├── style.css                         # Tailwind source
@@ -746,7 +751,7 @@ slack blocks to jsx library/
 │   ├── store/
 │   │   └── useGlobalContext.tsx          # GlobalProvider + useGlobalData
 │   ├── types/
-│   │   ├── layout.ts  elements.ts  objects.ts  rich_text_element.ts
+│   │   ├── attachments.ts  layout.ts  elements.ts  objects.ts  rich_text_element.ts
 │   └── utils/
 │       ├── date.ts
 │       ├── is_accessory_stacked.ts
@@ -885,3 +890,4 @@ The sidebar picks it up automatically on next HMR. Keep fixtures small (≤ 10 b
 | 2026-04-17 | Claude + Mash | v1.1.0 release prep: added three new blocks (`alert`, `card`, `carousel`) matching Slack's 2026-04-16 Block Kit launch. Ch. 4 block count 14 → 17 (new §4.6 "Status & rich-container blocks"). Ch. 6.1 type list updated with `AlertBlock`, `CardBlock`, `CarouselBlock`, `CardImage`, `AlertLevel`. Ch. 12 gained `11-alert-card-carousel.json` fixture. Ch. 13 file tree updated. Changeset: `.changeset/add-alert-card-carousel-blocks.md`. |
 | 2026-04-17 | Claude + Mash | Added Ch. 15 — Playground. New `playground/` folder (Vite + React 18) that source-aliases `slack-blocks-to-jsx` to `../src/index.ts` for instant HMR. Committed to git, excluded from npm via `.npmignore`. Ch. 15 renumbered from change log → playground; change log moved to Ch. 16. Root `package.json` gained `playground`, `playground:install`, `playground:build` scripts. Ch. 13 file tree extended.                                  |
 | 2026-06-06 | Claude + Mash | Replaced the Changesets release flow with a single local command `pnpm release` (`scripts/release.mjs`): checks → lint → build → bump → commit/tag → npm publish → push → GitHub release. Removed `.changeset/`, `@changesets/cli`, and `.github/workflows/publish.yml`; added `test`/`release`/`release:dry` scripts and `RELEASING.md`. Rewrote Ch. 11, updated §10.3/§10.5 scripts + hygiene, Ch. 13 file tree (`scripts/`), and Ch. 14 rule 10. Added first-class beta/alpha prereleases: `release:beta`/`release:alpha` scripts, `prepatch`/`preminor`/`premajor`/`prerelease` bump types + `--preid`, auto dist-tag per channel, prerelease graduation, and a "Trying a prerelease" section in `readme.md`. Added `.github/workflows/preview.yml` (pkg.pr.new) for automatic per-PR/per-commit preview installs (no npm token, fork-safe). |
+| 2026-07-23 | Codex | Added public `LegacyAttachment` support for high-fidelity rendering of legacy attachment shells and nested Block Kit blocks; added its public type and `Message.scopeId` for sharing the scoped stylesheet with the outer attachment container. |

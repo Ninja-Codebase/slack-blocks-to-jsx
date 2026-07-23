@@ -16,6 +16,7 @@ A React library that renders Slack Block Kit components as JSX with pixel-perfec
 - [Supported Elements](#supported-elements)
 - [Rich Text Support](#rich-text-support)
 - [Dark Mode](#dark-mode)
+- [Legacy Attachments](#legacy-attachments)
 - [Hooks API](#hooks-api)
 - [Data Props](#automatic-mention-replacement)
 - [TypeScript](#typescript-support)
@@ -248,6 +249,33 @@ The library has built-in dark mode support. Use the `theme` prop on the `Message
 If `theme` is not set, it automatically follows the system preference via `prefers-color-scheme`.
 
 All components automatically adapt their colors, borders, and backgrounds for dark mode.
+
+## Legacy Attachments
+
+`LegacyAttachment` renders an object from Slack's legacy `attachments` array. It preserves the
+attachment shell (color bar, author, footer, and source link) and renders nested `blocks` with
+Block Kit when they are present.
+
+```tsx
+import {
+  LegacyAttachment,
+  type LegacyAttachmentData,
+} from "slack-blocks-to-jsx";
+
+function AttachmentPreview({ attachment }: { attachment: LegacyAttachmentData }) {
+  return (
+    <LegacyAttachment
+      attachment={attachment}
+      data={{ users: [{ id: "U01BDHLJ9BP", name: "Wei Chen" }] }}
+    />
+  );
+}
+```
+
+When `attachment.blocks` exists, it is the rendered body. `fallback` is kept for notification
+and accessibility fallback, rather than rendered again as duplicate content. The component also
+sets `showBlockKitDebug={false}` for nested blocks so message data is not placed in a Block Kit
+Builder URL.
 
 ## Hooks API
 
