@@ -48,7 +48,6 @@ export const LegacyAttachment = (props: LegacyAttachmentProps) => {
   const { attachment, data, hooks, theme, className = "", style, unstyled = false } = props;
   const {
     author_icon,
-    author_link,
     author_name,
     author_subname,
     blocks,
@@ -96,14 +95,8 @@ export const LegacyAttachment = (props: LegacyAttachmentProps) => {
 
       {author && (
         <div className="mb-1 flex items-center gap-1.5 text-sm">
-          {author_icon && <img src={author_icon} alt="" className="h-4 w-4 rounded-sm" />}
-          {author_link ? (
-            <a href={author_link} target="_blank" rel="noopener noreferrer" className="font-semibold">
-              {author}
-            </a>
-          ) : (
-            <span className="font-semibold">{author}</span>
-          )}
+          {author_icon && <img src={author_icon} alt="" className="h-4 w-4 rounded-full" />}
+          <span className="font-semibold">{author}</span>
         </div>
       )}
 
