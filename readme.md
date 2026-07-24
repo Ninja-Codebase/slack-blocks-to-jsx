@@ -253,7 +253,7 @@ All components automatically adapt their colors, borders, and backgrounds for da
 ## Legacy Attachments
 
 `LegacyAttachment` renders an object from Slack's legacy `attachments` array. It preserves the
-attachment shell (color bar, author, footer, and source link) and renders nested `blocks` with
+attachment shell (color bar, author, footer, and channel name) and renders nested `blocks` with
 Block Kit when they are present.
 
 ```tsx

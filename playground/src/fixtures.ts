@@ -253,6 +253,7 @@ export const FIXTURES: Fixture[] = [
         author_icon:
           "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=48&q=80",
         footer: "Thread in Slack Conversation",
+        channel_id: "C_ATTACHMENT_DEMO",
         from_url: "https://example.com/slack/thread/123",
         ts: "1776130488.715119",
         blocks: [

@@ -52,29 +52,46 @@ export const LegacyAttachment = (props: LegacyAttachmentProps) => {
     author_name,
     author_subname,
     blocks,
+    channel_id,
     footer,
     footer_icon,
-    from_url,
     pretext,
     title,
     title_link,
   } = attachment;
   const author = author_subname || author_name;
   const color = getAttachmentColor(attachment.color);
+  const channelName = data?.channels?.find((channel) => channel.id === channel_id)?.name;
+  const channelLabel = channelName?.replace(/^#/, "");
 
   return (
     <article
       id="slack_blocks_to_jsx"
       data-theme={theme}
       className={merge_classes([
-        "slack_blocks_to_jsx__legacy_attachment border-l-4 pl-[14px] py-0.5",
+        "slack_blocks_to_jsx__legacy_attachment pl-[14px] py-0.5",
         className,
       ])}
       style={{
-        borderLeft: color ? `4px solid ${color}` : undefined,
+        position: "relative",
+        paddingLeft: "14px",
         ...style,
       }}
     >
+      {color && (
+        <span
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            top: 0,
+            bottom: 0,
+            left: 0,
+            width: "4px",
+            borderRadius: "4px",
+            backgroundColor: color,
+          }}
+        />
+      )}
       {pretext && <p className="mb-1 whitespace-pre-wrap">{pretext}</p>}
 
       {author && (
@@ -120,16 +137,11 @@ export const LegacyAttachment = (props: LegacyAttachmentProps) => {
         <LegacyAttachmentFallback attachment={attachment} />
       )}
 
-      {(footer || from_url) && (
+      {(footer || channelLabel) && (
         <div className="mt-1 flex items-center gap-1.5 text-xs text-black-secondary dark:text-dark-text-secondary">
           {footer_icon && <img src={footer_icon} alt="" className="h-4 w-4 rounded-sm" />}
           {footer && <span>{footer}</span>}
-          {footer && from_url && <span aria-hidden="true">•</span>}
-          {from_url && (
-            <a href={from_url} target="_blank" rel="noopener noreferrer" className="underline">
-              View in Slack
-            </a>
-          )}
+          {channelLabel && <span>#{channelLabel}</span>}
         </div>
       )}
     </article>

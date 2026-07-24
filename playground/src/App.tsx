@@ -140,7 +140,10 @@ export const App = () => {
                         key={index}
                         attachment={attachment}
                         theme={theme}
-                        data={{ users: [{ id: "U_ATTACHMENT_USER", name: "Nora Zhang" }] }}
+                        data={{
+                          users: [{ id: "U_ATTACHMENT_USER", name: "Nora Zhang" }],
+                          channels: [{ id: "C_ATTACHMENT_DEMO", name: "project-updates" }],
+                        }}
                       />
                     ))}
                   </div>

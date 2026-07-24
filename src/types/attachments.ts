@@ -26,6 +26,7 @@ export type LegacyAttachmentData = {
   footer?: string;
   footer_icon?: string;
   ts?: string | number;
+  channel_id?: string;
   from_url?: string;
   mrkdwn_in?: string[];
   blocks?: Block[];
