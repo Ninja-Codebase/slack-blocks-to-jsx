@@ -45,10 +45,10 @@
     "react-dom": "^17 || ^18 || ^19"
   },
   "devDependencies": {
-    "@yozora/ast": "^2.3.2",
-    "@yozora/character": "^2.3.2",
-    "@yozora/core-tokenizer": "^2.3.2",
-    "@yozora/parser": "^2.3.2",
+    "@yozora/ast": "2.4.0",
+    "@yozora/character": "2.4.0",
+    "@yozora/core-tokenizer": "2.4.0",
+    "@yozora/parser": "2.4.0",  
     "@types/react": "^17 || ^18 || ^19",
     "@types/react-dom": "^17 || ^18 || ^19",
     "autoprefixer": "^10.4.17",
