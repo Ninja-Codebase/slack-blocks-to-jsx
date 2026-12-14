@@ -8,7 +8,9 @@ export const RichTextSectionUserGroup = (props: Props) => {
   const { usergroup_id, style } = props;
   const { user_groups, hooks } = useGlobalData();
 
-  const group = user_groups.find((u) => u.id === usergroup_id || u.name === usergroup_id);
+  const group = user_groups.find(
+    (u) => u.id === usergroup_id || u.name === usergroup_id || u.handle === usergroup_id,
+  );
   const label = group?.name || usergroup_id;
 
   if (hooks.usergroup) {

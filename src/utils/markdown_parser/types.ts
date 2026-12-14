@@ -84,6 +84,10 @@ export type DeleteSubElement = {
   type: "delete";
   children: (
     | TextSubElement
+    | SlackUserMentionSubElement
+    | SlackChannelMentionSubElement
+    | SlackUserGroupMentionSubElement
+    | SlackBroadcastSubElement
     | SlackDateSubElement
     | EmphasisSubElement
     | StrongSubElement

@@ -23,7 +23,7 @@ export class SlackUserGroupMentionTokenizer
   constructor(props: ITokenizerProps = {}) {
     super({
       name: SlackUserGroupMentionType,
-      priority: props.priority || TokenizerPriority.ATOMIC,
+      priority: props.priority || TokenizerPriority.ATOMIC + 1,
     });
   }
 

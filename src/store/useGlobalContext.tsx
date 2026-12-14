@@ -24,6 +24,7 @@ type ChannelWithStyle = Channel & { style?: RichTextSectionChannel["style"] };
 type UserGroup = {
   id: string;
   name: string;
+  handle?: string;
 };
 
 type UserGroupWithStyle = UserGroup & { style?: RichTextSectionUsergroup["style"] };
