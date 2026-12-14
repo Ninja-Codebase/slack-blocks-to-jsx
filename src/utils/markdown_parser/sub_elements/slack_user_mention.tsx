@@ -12,7 +12,7 @@ export const SlackUserMention = (props: Props) => {
   const user_id = element.value;
   const user = users.find((u) => u.id === user_id || u.name === user_id);
   if (hooks.user) return <>{hooks.user(user || { id: user_id, name: user_id })}</>;
-  const label = user?.name || user_id;
+  const label = user?.display_name?.trim() || user?.name || user_id;
 
   return (
     <span className="slack_user" data-user-id={user?.id || user_id}>

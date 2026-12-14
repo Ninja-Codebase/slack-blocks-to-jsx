@@ -9,6 +9,7 @@ import {
 type User = {
   id: string;
   name: string;
+  display_name?: string;
 };
 
 type UserWithStyle = User & { style?: RichTextSectionUser["style"] };
